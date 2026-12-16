@@ -1,6 +1,18 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
+/**
+ * Pricing section, id="pricing".
+ *
+ * Content: a centered heading block ("Pricing" eyebrow, "Session Packages"
+ * heading, supporting paragraph) followed by a responsive grid (1 column
+ * below `md`, 2 from `md`, 3 from `lg`) of pricing cards built from the
+ * `packages` prop — package name, formatted price, session count, an
+ * optional description, and a "Get Started" link.
+ */
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import type { SessionPackage } from '@/types';
+import { Link } from '@inertiajs/vue3';
+import { ArrowRight } from 'lucide-vue-next';
 
 defineProps<{
     packages: SessionPackage[];
@@ -12,41 +24,44 @@ function formatPrice(price: number, currency: string): string {
 </script>
 
 <template>
-    <section id="pricing" class="pb-110px pt-50px">
-        <div class="container">
-            <div class="mx-auto mb-50px max-w-2xl text-center" data-aos="fade-up">
-                <span class="bg-whitegrey3 py-5px text-primaryColor mb-5 inline-block rounded-full px-6 text-sm font-semibold">Pricing</span>
-                <h3 class="pb-25px text-blackColor dark:text-blackColor-dark md:text-size-35 md:leading-45px text-3xl font-bold leading-10">
-                    Session Packages
-                </h3>
-                <p class="text-contentColor dark:text-contentColor-dark text-sm md:text-base">
+    <section id="pricing" class="py-16 sm:py-20">
+        <div class="mx-auto flex max-w-7xl flex-col gap-12 px-6 lg:px-8">
+            <div class="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center" data-aos="fade-up">
+                <span class="inline-flex items-center rounded-full bg-primary/10 px-4 py-1 text-sm font-semibold text-primary">Pricing</span>
+                <h3 class="text-3xl font-bold leading-tight text-foreground md:text-4xl">Session Packages</h3>
+                <p class="text-sm text-muted-foreground md:text-base">
                     Buy a bundle of live tutoring sessions and use them whenever you're ready to book.
                 </p>
             </div>
 
-            <div class="gap-30px grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-                <div v-for="pkg in packages" :key="pkg.id" data-aos="fade-up">
-                    <div
-                        class="bg-whiteColor p-35px shadow-dropdown-secodary hover:-translate-y-5px hover:bg-primaryColor hover:text-whiteColor dark:bg-whiteColor-dark dark:hover:bg-primaryColor group flex h-full flex-col rounded-xl transition-all duration-300"
-                    >
-                        <h4 class="mb-10px font-hind dark:text-whiteColor text-2xl font-semibold">{{ pkg.name }}</h4>
-                        <p class="mb-15px text-primaryColor group-hover:text-whiteColor text-4xl font-bold">
+            <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <Card
+                    v-for="pkg in packages"
+                    :key="pkg.id"
+                    data-aos="fade-up"
+                    class="group flex flex-col transition-colors hover:border-primary/50 hover:bg-primary hover:text-primary-foreground"
+                >
+                    <CardHeader>
+                        <CardTitle class="text-xl">{{ pkg.name }}</CardTitle>
+                        <p class="text-4xl font-bold text-primary group-hover:text-primary-foreground">
                             {{ formatPrice(pkg.price, pkg.currency) }}
                         </p>
-                        <p class="text-contentColor group-hover:text-whiteColor mb-15px text-sm transition-all duration-300">
-                            {{ pkg.session_count }} sessions
-                        </p>
-                        <p v-if="pkg.description" class="text-contentColor group-hover:text-whiteColor mb-25px text-sm transition-all duration-300">
+                    </CardHeader>
+                    <CardContent class="flex-1 space-y-2">
+                        <p class="text-sm text-muted-foreground group-hover:text-primary-foreground/80">{{ pkg.session_count }} sessions</p>
+                        <p v-if="pkg.description" class="text-sm text-muted-foreground group-hover:text-primary-foreground/80">
                             {{ pkg.description }}
                         </p>
-                        <Link
-                            :href="route('register')"
-                            class="border-secondaryColor bg-secondaryColor px-25px py-10px text-size-15 text-whiteColor hover:bg-whiteColor hover:text-secondaryColor dark:hover:bg-whiteColor-dark dark:hover:text-whiteColor group-hover:border-whiteColor mt-auto inline-block w-fit rounded border"
-                        >
-                            Get Started <i class="icofont-long-arrow-right"></i>
-                        </Link>
-                    </div>
-                </div>
+                    </CardContent>
+                    <CardFooter>
+                        <Button variant="outline" as-child class="w-fit group-hover:border-primary-foreground group-hover:text-primary-foreground">
+                            <Link :href="route('register')">
+                                Get Started
+                                <ArrowRight class="size-4" />
+                            </Link>
+                        </Button>
+                    </CardFooter>
+                </Card>
             </div>
         </div>
     </section>

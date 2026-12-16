@@ -1,96 +1,89 @@
 <script setup lang="ts">
+/**
+ * Marketing site footer. Always rendered in a fixed dark palette,
+ * independent of the light/dark theme toggle (matching the original
+ * design intent of an always-dark footer band).
+ *
+ * Content, top to bottom:
+ * - A three-column row (stacks to one column below `md`): brand column
+ *   (dark wordmark + one-line description), "Quick Links" column (Why Us,
+ *   Testimonials anchors), "Account" column (Login, Get Started links).
+ * - A bottom bar: small wordmark, a copyright line with the current year,
+ *   and a row of circular social icon links.
+ */
 import wordmarkDark from '@/assets/branding/gen-academy-primary-dark.svg';
 import { Link } from '@inertiajs/vue3';
+import { Facebook, Instagram, Linkedin, Twitter } from 'lucide-vue-next';
 
 const socialLinks = [
-    { icon: 'facebook', href: 'https://www.facebook.com/GenAcademyEU' },
-    { icon: 'twitter', href: '#' },
-    { icon: 'linkedin', href: '#' },
-    { icon: 'instagram', href: '#' },
+    { icon: Facebook, label: 'Facebook', href: 'https://www.facebook.com/GenAcademyEU' },
+    { icon: Twitter, label: 'Twitter', href: '#' },
+    { icon: Linkedin, label: 'LinkedIn', href: '#' },
+    { icon: Instagram, label: 'Instagram', href: '#' },
+];
+
+const quickLinks = [
+    { label: 'Why Us', href: '#why-us' },
+    { label: 'Testimonials', href: '#testimonials' },
 ];
 </script>
 
 <template>
-    <footer class="bg-darkblack">
-        <div class="pt-65px container pb-5 lg:pb-10">
-            <section>
-                <div class="gap-30px pb-50px pt-60px md:pb-30px md:pt-30px lg:pt-110px grid grid-cols-12 md:gap-y-5 lg:gap-y-0 lg:pb-20">
-                    <div class="mr-30px col-span-12 col-start-1 md:col-span-6 lg:col-span-5" data-aos="fade-up">
-                        <img :src="wordmarkDark" alt="Gen Academy" class="mb-3 h-8 w-auto max-w-none" />
-                        <p class="mb-30px leading-1.8 text-darkgray 2xl:leading-1.8 text-base lg:text-sm 2xl:text-base">
-                            A live-tutoring platform for teachers, students, and admins — Zoom sessions, certification, payroll, and HR requests in
-                            one place.
-                        </p>
-                    </div>
-
-                    <div class="col-span-12 col-start-1 md:col-span-6 md:col-start-7 lg:col-span-3 lg:col-start-6" data-aos="fade-up">
-                        <h4 class="text-size-22 text-whiteColor mb-3 font-bold">Quick Links</h4>
-                        <ul class="flex flex-col gap-y-3">
-                            <li>
-                                <a
-                                    href="#why-us"
-                                    class="after:h-2px after:bg-primaryColor text-darkgray hover:text-primaryColor relative after:absolute after:bottom-0 after:left-0 after:w-0 after:transition-all after:duration-300 hover:after:w-full"
-                                    >Why Us</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    href="#testimonials"
-                                    class="after:h-2px after:bg-primaryColor text-darkgray hover:text-primaryColor relative after:absolute after:bottom-0 after:left-0 after:w-0 after:transition-all after:duration-300 hover:after:w-full"
-                                    >Testimonials</a
-                                >
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="2xl:pl-50px col-span-12 col-start-1 pl-0 md:col-span-6 lg:col-span-4 lg:col-start-9" data-aos="fade-up">
-                        <h4 class="text-size-22 text-whiteColor mb-3 font-bold">Account</h4>
-                        <ul class="flex flex-col gap-y-3">
-                            <li>
-                                <Link
-                                    :href="route('login')"
-                                    class="after:h-2px after:bg-primaryColor text-darkgray hover:text-primaryColor relative after:absolute after:bottom-0 after:left-0 after:w-0 after:transition-all after:duration-300 hover:after:w-full"
-                                    >Login</Link
-                                >
-                            </li>
-                            <li>
-                                <Link
-                                    :href="route('register')"
-                                    class="after:h-2px after:bg-primaryColor text-darkgray hover:text-primaryColor relative after:absolute after:bottom-0 after:left-0 after:w-0 after:transition-all after:duration-300 hover:after:w-full"
-                                    >Get Started</Link
-                                >
-                            </li>
-                        </ul>
-                    </div>
+    <footer class="bg-neutral-950 text-neutral-400">
+        <div class="mx-auto flex max-w-7xl flex-col gap-12 px-6 py-16 lg:px-8">
+            <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+                <div class="flex flex-col gap-4 md:col-span-5">
+                    <img :src="wordmarkDark" alt="Gen Academy" class="h-8 w-auto max-w-none" />
+                    <p class="text-sm leading-relaxed">
+                        A live-tutoring platform for teachers, students, and admins — Zoom sessions, certification, payroll, and HR requests in one
+                        place.
+                    </p>
                 </div>
-            </section>
 
-            <div>
-                <div class="lg:gap-30px grid grid-cols-1 items-center gap-5 pt-10 lg:grid-cols-12">
-                    <div class="lg:col-span-3 lg:col-start-1">
-                        <Link href="/"><img :src="wordmarkDark" alt="Gen Academy" class="h-6 w-auto max-w-none" /></Link>
-                    </div>
-
-                    <div class="lg:col-span-6 lg:col-start-4">
-                        <p class="text-whiteColor">
-                            Copyright &copy; <span class="text-primaryColor">{{ new Date().getFullYear() }}</span> GenAcademy. All Rights Reserved.
-                        </p>
-                    </div>
-
-                    <div class="lg:col-span-3 lg:col-start-10">
-                        <ul class="flex gap-3 lg:justify-end lg:gap-2 2xl:gap-3">
-                            <li v-for="social in socialLinks" :key="social.icon">
-                                <a
-                                    :href="social.href"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="h-37px w-40.19px bg-whiteColor leading-37px text-whiteColor hover:bg-primaryColor lg:h-35px lg:w-35px lg:leading-35px 2xl:h-37px 2xl:w-40.19px 2xl:leading-37px block bg-opacity-10 text-center"
-                                    ><i :class="`icofont-${social.icon}`"></i
-                                ></a>
-                            </li>
-                        </ul>
-                    </div>
+                <div class="flex flex-col gap-4 md:col-span-3">
+                    <h4 class="text-sm font-semibold text-white">Quick Links</h4>
+                    <ul class="flex flex-col gap-3">
+                        <li v-for="link in quickLinks" :key="link.label">
+                            <a :href="link.href" class="text-sm hover:text-white">{{ link.label }}</a>
+                        </li>
+                    </ul>
                 </div>
+
+                <div class="flex flex-col gap-4 md:col-span-4">
+                    <h4 class="text-sm font-semibold text-white">Account</h4>
+                    <ul class="flex flex-col gap-3">
+                        <li>
+                            <Link :href="route('login')" class="text-sm hover:text-white">Login</Link>
+                        </li>
+                        <li>
+                            <Link :href="route('register')" class="text-sm hover:text-white">Get Started</Link>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center gap-6 border-t border-white/10 pt-8 lg:flex-row lg:justify-between">
+                <Link href="/">
+                    <img :src="wordmarkDark" alt="Gen Academy" class="h-6 w-auto max-w-none" />
+                </Link>
+
+                <p class="text-sm text-neutral-500">
+                    Copyright &copy; <span class="text-primary">{{ new Date().getFullYear() }}</span> GenAcademy. All Rights Reserved.
+                </p>
+
+                <ul class="flex items-center gap-3">
+                    <li v-for="social in socialLinks" :key="social.label">
+                        <a
+                            :href="social.href"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="flex size-9 items-center justify-center rounded-full bg-white/10 hover:bg-primary hover:text-white"
+                        >
+                            <span class="sr-only">{{ social.label }}</span>
+                            <component :is="social.icon" class="size-4" />
+                        </a>
+                    </li>
+                </ul>
             </div>
         </div>
     </footer>
