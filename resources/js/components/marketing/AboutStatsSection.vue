@@ -53,14 +53,6 @@ onMounted(() => {
         <div class="container">
             <div class="gap-x-30px pt-30px grid grid-cols-1 lg:grid-cols-2">
                 <div class="mb-30px md:pb-30px relative z-0 overflow-visible pb-0 lg:mb-0 xl:pb-0" data-aos="fade-up">
-                    <img class="md:ml-[70px]" src="/theme/edurock/images/about/about_2.png" alt="" />
-                    <img
-                        class="absolute bottom-[91px] right-0 sm:right-[-17px] md:bottom-0 md:right-36 lg:right-4"
-                        src="/theme/edurock/images/about/about_3.png"
-                        alt=""
-                    />
-                    <img class="animate-move-hor absolute left-[30px] top-[-18px] z-[-1]" src="/theme/edurock/images/about/about_4.png" alt="" />
-
                     <div
                         class="border-primaryColor px-10px shadow-experience dark:bg-whiteColor-dark md:py-25px absolute bottom-0 left-0 w-[290px] border-l-4 bg-white py-3"
                     >

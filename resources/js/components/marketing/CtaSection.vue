@@ -5,23 +5,6 @@ import { Link } from '@inertiajs/vue3';
 <template>
     <section class="bg-register bg-cover bg-center bg-no-repeat">
         <div class="overlay bg-blueDark relative z-0 bg-opacity-90 py-20">
-            <div>
-                <img
-                    class="z--1 animate-move-hor absolute left-0 top-0 block lg:left-[8%] 2xl:top-10"
-                    src="/theme/edurock/images/register/register__1.png"
-                    alt=""
-                />
-                <img
-                    class="z--1 animate-spin-slow absolute left-3/4 top-1/2 block md:left-2/3 lg:left-1/2 2xl:left-[8%]"
-                    src="/theme/edurock/images/register/register__2.png"
-                    alt=""
-                />
-                <img
-                    class="z--1 animate-move-var absolute right-20 top-20 block md:right-20 md:top-14 lg:right-[90%] lg:top-3/4"
-                    src="/theme/edurock/images/register/register__3.png"
-                    alt=""
-                />
-            </div>
             <div class="container">
                 <div class="mx-auto max-w-3xl text-center" data-aos="fade-up">
                     <span class="bg-whitegrey3 py-5px text-primaryColor mb-5 inline-block rounded-full px-6 text-sm font-semibold">Get Started</span>

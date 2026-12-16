@@ -35,31 +35,7 @@ import { Link } from '@inertiajs/vue3';
                 </div>
 
                 <div data-aos="fade-up">
-                    <div class="relative">
-                        <img class="w-full" src="/theme/edurock/images/about/about_8.png" alt="" />
-                        <img class="absolute left-0 right-0 top-0 mx-auto lg:top-4" src="/theme/edurock/images/about/about_1.png" alt="" />
-                    </div>
-                </div>
-            </div>
-
-            <div>
-                <img class="animate-spin-slow absolute bottom-[15%] left-1/2" src="/theme/edurock/images/register/register__2.png" alt="" />
-                <img
-                    class="animate-move-hor absolute left-[42%] top-[4%] sm:left-[65%] sm:top-[1%] md:left-[42%] md:top-[4%] lg:left-[5%] lg:top-[10%]"
-                    src="/theme/edurock/images/herobanner/herobanner__6.png"
-                    alt=""
-                />
-                <img class="absolute bottom-[15%] right-[5%]" src="/theme/edurock/images/herobanner/herobanner__7.png" alt="" />
-            </div>
-        </div>
-
-        <!-- brand strip -->
-        <div data-aos="fade-up">
-            <div
-                class="container2-md shadow-brand dark:bg-whiteColor-dark mx-auto flex w-full flex-wrap items-center justify-center rounded-md bg-white md:-translate-y-1/2"
-            >
-                <div v-for="n in 5" :key="n" class="lg:py-35px 2xl:py-45px flex basis-1/2 justify-center py-5 md:basis-1/4 lg:basis-1/5">
-                    <img :src="`/theme/edurock/images/brand/brand_${n}.png`" alt="" />
+                    <div class="relative"></div>
                 </div>
             </div>
         </div>
